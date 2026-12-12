@@ -6,10 +6,12 @@
 
 ## Waiting on you
 
-- [ ] Diagnostic → [assignments/phase-01/00-diagnostic.md](assignments/phase-01/00-diagnostic.md) (do this first)
-- [ ] Lesson 1.1 exercise → [assignments/phase-01/01-names-objects-mutability/](assignments/phase-01/01-names-objects-mutability/README.md)
+- [ ] Diagnostic → [assignments/phase-01/00-diagnostic.md](assignments/phase-01/00-diagnostic.md) (still blank; needed before 1.2)
+- [x] Lesson 1.1 Part B fixes (3/3 checks pass)
+- [ ] Lesson 1.1 Part A: run the five snippets, fill in "Actual output", explain A3
+- [ ] Lesson 1.1 review questions Q1–Q3 and the interview question (reply in chat)
 
-When both are done, say **"review 1.1"**.
+When these are done, 1.1 can be marked complete and 1.2 unlocked.
 
 ## Phases
 
@@ -28,8 +30,8 @@ Status values: not started · taught, exercise assigned · in review · **comple
 
 | # | Lesson | Status | Result |
 |---|---|---|---|
-| 0 | Diagnostic | Assigned | — |
-| 1.1 | Names, objects, references, mutability | Taught, exercise assigned | — |
+| 0 | Diagnostic | Assigned, not started | — |
+| 1.1 | Names, objects, references, mutability | In review | Fixes 3/3; Part A 4/5 predicted (A3 missed, not yet run) |
 | 1.2 | Functions in depth | Not started | — |
 | 1.3 | Data model and data structures | Not started | — |
 | 1.4 | Exceptions and error handling | Not started | — |
@@ -55,14 +57,23 @@ Status values: not started · taught, exercise assigned · in review · **comple
 
 ## Assignment results
 
-_None yet._
+### 1.1 Names, objects, mutability — review round 1 (2026-12-12)
+- **Part B code:** all 3 bugs fixed with minimal changes (`None` default, `deepcopy` in `checkpoint` and `restore`). 3/3 checks pass.
+  Nits: PEP 8 spacing (`history= []`), the `None` check sits outside the new-user branch, and the docstring has a stray whitespace line.
+- **Part A:** predictions A1, A2, A4, A5 correct; A3 wrong (predicted one row changes). Snippets not yet run; A3 not yet explained.
+- **Explanations:** Bug 2 explained precisely. Bugs 1 and 3 identify *what* but not the mechanism:
+  Bug 1 doesn't say the default is created once, at `def` time; Bug 3 doesn't say assignment makes the store and the snapshot the same object.
+- **Part C:** aliasing of the caller's list identified correctly; the cost of copying wasn't addressed.
+- **Not yet shown:** why `restore` needs a deep (not shallow) copy; the cost of deep-copying every checkpoint.
 
 ## Weak areas
 
-_None recorded yet. Filled in from the diagnostic and from reviews._
+- **Explaining the mechanism precisely** (from 1.1): say *when* and *why* something happens, not only *what*.
+  Use Python's terms (`None`, list, object, name), not null, array or box.
 
 ## Session log
 
 | Date | What happened |
 |---|---|
 | 2026-12-12 | Workspace set up (roadmap, tracking files). Lesson 1.1 taught. Diagnostic and 1.1 exercise assigned. |
+| 2026-12-12 | 1.1 review round 1: fixes correct (3/3). Waiting on Part A run, review questions, diagnostic. |

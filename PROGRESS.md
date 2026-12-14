@@ -1,20 +1,27 @@
 # Progress
 
 **Current phase:** 1 — Engineering foundations (week 1 of 24)
-**Current lesson:** 1.1 Names, objects, references and mutability
+**Current lesson:** 1.2 Functions in depth
 **Started:** 2026-12-12
 
 ## Waiting on you
 
-- [x] Diagnostic (2026-12-14). Background question still blank: which languages and projects used Postgres and JWT?
-- [x] Lesson 1.1 Part B fixes (3/3 checks pass)
-- [x] Lesson 1.1 Part A run (Claude ran it on request, 2026-12-15): 4/5 correct
-- [x] Lesson 1.1 A3: explained by Claude on request (2026-12-15). Revision check for next session:
-  predict `grid = [[0] * 3 for _ in range(3)]; grid[1][2] = 5; print(grid)` without running it.
-- [ ] Lesson 1.1 review questions Q1–Q3 and the interview question (reply in chat)
-- [ ] Small: fix the two bugs in diagnostic Q9 (SQL) and send the corrected query
+- [ ] Lesson 1.2 exercise → [assignments/phase-01/02-functions-in-depth/](assignments/phase-01/02-functions-in-depth/README.md).
+  Say "review 1.2" when done.
 
-When these are done, 1.1 can be marked complete and 1.2 unlocked.
+## Revision queue
+
+Open items carried forward when the user chose to move on from 1.1 (2026-12-15).
+Ask one at the start of each session. 1.1 becomes **complete** once these are answered.
+
+- [ ] Predict without running: `grid = [[0] * 3 for _ in range(3)]; grid[1][2] = 5; print(grid)` (A3 follow-up)
+- [ ] 1.1 Q1: would a shallow copy, `list(snapshot)`, in `restore` be enough? Which check fails, and why?
+- [ ] 1.1 Q2: the total cost of deep-copying every checkpoint; the one-line `edit_last_message` change that makes shallow copies safe
+- [ ] 1.1 Q3: what `add_message.__defaults__` shows for the buggy version, and what that means
+- [ ] 1.1 interview: "Is Python pass-by-value or pass-by-reference?"
+- [ ] 1.1 explanations: add the *why* to Bug 1 and Bug 3, and the cost half of Part C (one sentence each)
+- [ ] Diagnostic Q9: corrected SQL query
+- [ ] Diagnostic Q0: background (language and project where Postgres and JWT were used)
 
 ## Pace (set from the diagnostic, 2026-12-14)
 
@@ -43,8 +50,8 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | # | Lesson | Status | Result |
 |---|---|---|---|
 | 0 | Diagnostic | **Complete** | 2 of 10 knowledge questions solid (comprehensions, 401/403); SQL and REST partly right; 7 unknown |
-| 1.1 | Names, objects, references, mutability | In review | Fixes 3/3; Part A 4/5 (A3 missed, explanation pending) |
-| 1.2 | Functions in depth | Not started | — |
+| 1.1 | Names, objects, references, mutability | Moved on at user's request; open items in revision queue | Fixes 3/3; Part A 4/5 |
+| 1.2 | Functions in depth | Taught, exercise assigned | — |
 | 1.3 | Data model and data structures | Not started | — |
 | 1.4 | Exceptions and error handling | Not started | — |
 | 1.5 | Classes, dataclasses, composition | Not started | — |
@@ -113,3 +120,4 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | 2026-12-12 | 1.1 review round 1: fixes correct (3/3). Waiting on Part A run, review questions, diagnostic. |
 | 2026-12-14 | Diagnostic reviewed. Phase 1 paced at 4–5 weeks. 1.1 still waiting on Part A run and review questions. |
 | 2026-12-15 | Part A run by Claude on request (4/5). A3 explained on request; user short on time. Q1–Q3 and interview question still open. |
+| 2026-12-15 | User chose to move on; 1.1 open items moved to the revision queue. Lesson 1.2 taught, exercise assigned. |

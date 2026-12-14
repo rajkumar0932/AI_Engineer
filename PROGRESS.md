@@ -9,7 +9,8 @@
 - [x] Diagnostic (2026-12-14). Background question still blank: which languages and projects used Postgres and JWT?
 - [x] Lesson 1.1 Part B fixes (3/3 checks pass)
 - [x] Lesson 1.1 Part A run (Claude ran it on request, 2026-12-15): 4/5 correct
-- [ ] Lesson 1.1 Part A: explain why A3 prints three changed rows
+- [x] Lesson 1.1 A3: explained by Claude on request (2026-12-15). Revision check for next session:
+  predict `grid = [[0] * 3 for _ in range(3)]; grid[1][2] = 5; print(grid)` without running it.
 - [ ] Lesson 1.1 review questions Q1–Q3 and the interview question (reply in chat)
 - [ ] Small: fix the two bugs in diagnostic Q9 (SQL) and send the corrected query
 
@@ -111,3 +112,4 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | 2026-12-12 | Workspace set up (roadmap, tracking files). Lesson 1.1 taught. Diagnostic and 1.1 exercise assigned. |
 | 2026-12-12 | 1.1 review round 1: fixes correct (3/3). Waiting on Part A run, review questions, diagnostic. |
 | 2026-12-14 | Diagnostic reviewed. Phase 1 paced at 4–5 weeks. 1.1 still waiting on Part A run and review questions. |
+| 2026-12-15 | Part A run by Claude on request (4/5). A3 explained on request; user short on time. Q1–Q3 and interview question still open. |

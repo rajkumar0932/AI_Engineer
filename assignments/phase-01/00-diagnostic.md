@@ -26,6 +26,9 @@ print({w: len(w) for w in ["ab", "c"]})
 ```
 
 **Answer:**
+2, 6, 10
+"ab": 2
+"c": 1
 
 
 ### 2. `*args` and `**kwargs`
@@ -38,12 +41,14 @@ f(1, 2, 3, b=4, c=5)
 ```
 
 **Answer:**
+donot know
 
 
 ### 3. Decorators
 What is a decorator? Write one called `timed` that prints how long the decorated function took to run.
 
 **Answer:**
+donot know
 
 
 ### 4. Generators
@@ -51,6 +56,7 @@ What's the difference between a function that builds and returns a list and one 
 Give one situation where the `yield` version is clearly better.
 
 **Answer:**
+donot know
 
 
 ### 5. Classes
@@ -68,6 +74,7 @@ print(b.tools)
 ```
 
 **Answer:**
+donot know
 
 
 ### 6. Context managers
@@ -75,6 +82,7 @@ What does `with open("f.txt") as f:` guarantee that `f = open("f.txt")` does not
 How would you write your own context manager?
 
 **Answer:**
+donot know
 
 
 ### 7. Concurrency
@@ -82,6 +90,7 @@ You need to call a slow web API 50 times. Why can `asyncio` make this much faste
 Name a kind of task where `asyncio` would **not** help, and what you'd use instead.
 
 **Answer:**
+donot know
 
 
 ### 8. Type hints and validation
@@ -89,6 +98,7 @@ Python doesn't enforce type hints when the program runs. So what are they for?
 What does a library like Pydantic add on top?
 
 **Answer:**
+donot know
 
 
 ### 9. SQL
@@ -97,7 +107,8 @@ Write a query that returns each customer's name and total order amount, only for
 largest total first.
 
 **Answer:**
-
+ 
+SELECT a.name AS NAME , SUM(b.amount) AS total_order FROM customers a INNER JOIN orders b ON a.id = b.id GROUP BY a.id HAVING  sum(b.amount)>1000 DESC;
 
 ### 10. HTTP
 (a) What's the difference between GET and POST?
@@ -105,6 +116,12 @@ largest total first.
 (c) In one or two sentences, what is a REST API?
 
 **Answer:**
+GET - fetch data from db
+post - instert data  from db
+401-authentication error
+403- authoriation error
+representional state transfer is an api design method which gives a widely followed ways of writing apis from the user 
+like statelessness, modularity etc.
 
 
 ### 11. Tools — rate yourself
@@ -112,13 +129,13 @@ largest total first.
 
 | Tool | 0–3 |
 |---|---|
-| Virtual environments / pip | |
-| Git (branch, merge, rebase, pull requests) | |
-| Linux command line | |
-| asyncio | |
-| Docker | |
-| pytest | |
-| FastAPI, Flask or Django | |
-| PostgreSQL or MySQL | |
-| Redis | |
-| JWT / OAuth | |
+| Virtual environments / pip | 0 |
+| Git (branch, merge, rebase, pull requests) |1 |
+| Linux command line | 0 |
+| asyncio | 0 |
+| Docker | 1 |
+| pytest |0  |
+| FastAPI, Flask or Django |  0 |
+| PostgreSQL or MySQL |2  |
+| Redis | 1 |
+| JWT / OAuth | 2 |

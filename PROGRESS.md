@@ -8,7 +8,8 @@
 
 - [x] Diagnostic (2026-12-14). Background question still blank: which languages and projects used Postgres and JWT?
 - [x] Lesson 1.1 Part B fixes (3/3 checks pass)
-- [ ] Lesson 1.1 Part A: run the five snippets, fill in "Actual output", explain A3
+- [x] Lesson 1.1 Part A run (Claude ran it on request, 2026-12-15): 4/5 correct
+- [ ] Lesson 1.1 Part A: explain why A3 prints three changed rows
 - [ ] Lesson 1.1 review questions Q1–Q3 and the interview question (reply in chat)
 - [ ] Small: fix the two bugs in diagnostic Q9 (SQL) and send the corrected query
 
@@ -41,7 +42,7 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | # | Lesson | Status | Result |
 |---|---|---|---|
 | 0 | Diagnostic | **Complete** | 2 of 10 knowledge questions solid (comprehensions, 401/403); SQL and REST partly right; 7 unknown |
-| 1.1 | Names, objects, references, mutability | In review | Fixes 3/3; Part A 4/5 predicted (A3 missed, not yet run) |
+| 1.1 | Names, objects, references, mutability | In review | Fixes 3/3; Part A 4/5 (A3 missed, explanation pending) |
 | 1.2 | Functions in depth | Not started | — |
 | 1.3 | Data model and data structures | Not started | — |
 | 1.4 | Exceptions and error handling | Not started | — |

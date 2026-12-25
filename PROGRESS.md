@@ -8,7 +8,8 @@
 
 - [x] Lesson 1.2 exercise submitted (2026-12-26): 6/9 checks
 - [x] 1.2 fixes: `"/n"` in `build_request` and `run_calls` when the budget never runs out, both fixed (7/9)
-- [ ] 1.2 fix: unknown tool name in `call_tool` (also unblocks the stretch check); delete the 4 leftover `raise` lines
+- [x] 1.2 fix: `call_tool` no longer crashes on an unknown name (`in` check), so the stretch check passes (8/9)
+- [ ] 1.2 fix: the unknown-tool error message must include the tool name (`"key error"` → `f"unknown tool: {name}"`); delete the 4 leftover `raise` lines
 - [ ] 1.2 review questions: Q1 (A2, which error and why) and the interview question (closures and late binding)
 - [ ] Revision (from 1.1): predict `grid = [[0] * 3 for _ in range(3)]; grid[1][2] = 5; print(grid)`
 

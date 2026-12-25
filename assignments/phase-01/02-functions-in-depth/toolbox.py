@@ -59,6 +59,9 @@ def call_tool(registry, name, arguments):
       - no tool has that name (put the name in the message), or
       - the arguments don't fit the function (missing, extra or misnamed).
     """
+    if name  not in registry:
+        return {"ok":False , "error": "key error"}
+
     result=""
     try:
         result=registry[name](**arguments)

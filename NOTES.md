@@ -7,6 +7,42 @@ Format for each lesson: key ideas · one diagram or example · pitfalls · inter
 
 ## Phase 1 — Engineering foundations
 
+### 1.1 Names, objects, references and mutability (completed 2026-12-26)
+
+**Key ideas**
+- A variable is a name tag pointing at an object, not a box holding a value. `b = a` copies nothing:
+  it adds a second name for the same object.
+- `a is b` asks "same object?"; `a == b` asks "same value?".
+- Mutable objects (list, dict, set) change in place; immutable ones (int, str, tuple) never do,
+  so every "change" to them creates a new object.
+- **Mutate vs rebind:** `b.append(3)` changes the shared object; `b = [9]` only moves the name `b`.
+- Functions receive references to the caller's objects: mutating an argument is visible to the caller, rebinding it isn't.
+- **The question to ask every time: how many objects actually exist?**
+
+**Example: one row or three?**
+```python
+a = [[0] * 2 for _ in range(2)]   # the comprehension makes a NEW row each time → 2 rows
+a[1][0] = 9                       # [[0, 0], [9, 0]]
+
+b = [[0] * 2] * 2                 # one row, put in twice → 1 row
+b[1][0] = 9                       # [[9, 0], [9, 0]]
+```
+`[0] * 2` is safe because ints are immutable: sharing an object only causes trouble when it can be mutated.
+
+**Pitfalls met**
+- **Mutable default argument:** `def f(history=[])` creates the list once, when `def` runs, so every call shares it.
+  In a chat server that's a data leak between users. Fix: `history=None`, then `if history is None: history = []`.
+- **Shallow copy:** `lst.copy()` or `list(lst)` makes a new outer list, but the objects inside are still shared.
+  `copy.deepcopy` copies all the way down, at a cost proportional to the whole structure.
+- **Assignment isn't a copy:** `store[user] = snapshot` makes the store and the snapshot the same list.
+- `a = a + [4]` builds a new list (rebind); `a += [4]` extends the same list (mutate).
+
+**Interview Q&A**
+- *What's wrong with `def f(x=[])`?* The default is evaluated once at definition time and shared by every call
+  that omits `x`. Use `None` as the default and create the list inside.
+- *Shallow vs deep copy?* A shallow copy duplicates only the container; a deep copy duplicates everything inside too.
+  Prefer not mutating shared state at all (build new objects), which is what agent frameworks do with state.
+
 ### 1.2 Functions in depth (completed 2026-12-26)
 
 **Key ideas**

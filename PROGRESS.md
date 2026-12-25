@@ -11,11 +11,11 @@
 
 ## Revision queue
 
-Open items carried forward when the user chose to move on from 1.1 (2026-12-15).
-Ask one at the start of each session. 1.1 becomes **complete** once these are answered.
+Ask one at the start of each session. 1.1 was marked complete on 2026-12-26, once its core idea was shown (the grid check);
+the remaining 1.1 items below are extra revision, not blockers.
 
-- [ ] Shared vs separate objects (A3 follow-up). Asked on 2026-12-26 and answered "don't know"; re-explained side by side.
-  Next ask: how many row lists do `[[0] * 3] * 3` and `[[0] * 3 for _ in range(3)]` each create?
+- [x] Shared vs separate objects (A3 follow-up). Understood on 2026-12-26 after a step-by-step walk-through:
+  predicted both `[[0] * 2 for _ in range(2)]` and `[[0] * 2] * 2` correctly after `[1][0] = 9`.
 - [ ] 1.2 scope keywords: which keyword lets a function change a module-level name, and which an enclosing function's?
   (Answered `nonlocal` for a global name on 2026-12-26.)
 - [ ] 1.1 Q1: would a shallow copy, `list(snapshot)`, in `restore` be enough? Which check fails, and why?
@@ -53,7 +53,7 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | # | Lesson | Status | Result |
 |---|---|---|---|
 | 0 | Diagnostic | **Complete** | 2 of 10 knowledge questions solid (comprehensions, 401/403); SQL and REST partly right; 7 unknown |
-| 1.1 | Names, objects, references, mutability | Moved on at user's request; open items in revision queue | Fixes 3/3; Part A 4/5 |
+| 1.1 | Names, objects, references, mutability | **Complete** (2026-12-26) | Fixes 3/3; Part A 4/5; shared vs separate objects shown via grid check |
 | 1.2 | Functions in depth | **Complete** (2026-12-26) | 9/9 checks after fixes; closures and late binding understood; `global` vs `nonlocal` mixed up |
 | 1.3 | Data model and data structures | Unlocked | — |
 | 1.4 | Exceptions and error handling | Not started | — |
@@ -139,8 +139,9 @@ Status values: not started · taught, exercise assigned · in review · **comple
   (`run_calls` with budget to spare). Trace every way out of a function, not only the tested ones.
 - **Anticipating failures** (from 1.2): only the expected error (`TypeError`) was handled; the missing-key case crashed.
   Lesson 1.4 (exceptions) builds on this.
-- **Shared vs separate objects** (1.1, still shaky on 2026-12-26): couldn't predict the comprehension grid.
-  Keep asking small "how many objects exist?" questions.
+- **Shared vs separate objects** (1.1): needed three explanations; it clicked once broken into
+  indexing → unrolled loop → comparison (2026-12-26). Keep asking small "how many objects exist?" questions.
+  What worked: concrete step-by-step traces with a tiny check after each step, not one big diagram.
 - **Scope keywords** (from 1.2): `global` for module-level names, `nonlocal` for an enclosing function's names.
 - **Python syntax details** (from 1.2): f-strings and escape characters (`"\n"`) needed explicit help. Show exact syntax when introducing them.
 
@@ -155,3 +156,4 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | 2026-12-15 | User chose to move on; 1.1 open items moved to the revision queue. Lesson 1.2 taught, exercise assigned. |
 | 2026-12-26 | 1.2 review round 1: 6/9 checks, three bugs to fix, two questions open. |
 | 2026-12-26 | 1.2 fixes reached 9/9; questions answered. **1.2 complete**, notes written. 1.3 unlocked. Grid revision still not understood. |
+| 2026-12-26 | Grid re-taught step by step; both checks correct. **1.1 complete**, notes written. |

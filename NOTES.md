@@ -7,7 +7,41 @@ Format for each lesson: key ideas · one diagram or example · pitfalls · inter
 
 ## Phase 1 — Engineering foundations
 
-_Nothing yet._
+### 1.2 Functions in depth (completed 2026-12-26)
+
+**Key ideas**
+- Functions are objects. `tools = {"add": add}` stores the function itself; `tools["add"](2, 3)` looks it up and calls it.
+  Without `()` it's the function; with `()` it's a call.
+- `def f(a, *args, b=0, **kwargs)`: `a` is positional; `*args` collects extra positional arguments into a tuple;
+  `b` comes after `*args`, so it's keyword-only; `**kwargs` collects extra keyword arguments into a dict.
+  When nothing lands in them they still exist, as `()` and `{}`.
+- In a call, `*` and `**` unpack: `f(*[1, 2])` is `f(1, 2)`, and `f(**{"a": 1})` is `f(a=1)`.
+- Name lookup is LEGB: Local → Enclosing → Global → Built-in.
+  Assigning to a name anywhere in a function makes it local for the whole function, so reading it first raises `UnboundLocalError`.
+  Use `global` to change a module-level name, and `nonlocal` to change an enclosing function's name.
+- A closure remembers *variables, not values*: it looks them up when it runs.
+
+**The agent pattern from the exercise**
+- To run a tool the LLM asked for: check `name in registry`, then call `registry[name](**arguments)`.
+- Turn failures into error results (`{"ok": False, "error": ...}`) instead of crashing: the LLM reads them and can try again.
+- Check the name with `in` rather than catching `KeyError`, which would mislabel a `KeyError` raised inside a tool.
+- `inspect.signature(fn).bind(**arguments)` checks the arguments without running the tool,
+  so a `TypeError` after that is a bug inside the tool, not bad arguments.
+- Write error messages for the reader who must fix the problem: `f"unknown tool: {name}"`, not `"key error"`.
+- A budget closure (`make_budget`) stops an agent from looping forever.
+
+**Pitfalls met**
+- `"/n"` is not a newline; `"\n"` is. A test with one item can't catch a separator bug.
+- Leftover code after a loop *can* run: `run_calls` crashed when the budget never ran out. Check every way out of a function.
+
+**Interview Q&A**
+- *What is a closure?* An inner function that keeps access to the variables of the function it was created in,
+  even after that function has returned. Each call to the outer function creates fresh variables (independent budgets).
+- *Why does `[lambda: i for i in range(3)]` give `[2, 2, 2]`?* All three lambdas refer to the same variable `i`,
+  looked up when they're called; after the loop, `i` is 2. Fix: `lambda i=i: i`, because a default is evaluated
+  once, when the lambda is created (the same rule as the mutable-default bug in 1.1).
+- *Why does `count += 1` raise `UnboundLocalError` when `count` is global?* The assignment makes `count` local to the function,
+  and it's read before it has a local value. Declare `global count` (not `nonlocal`, which is only for enclosing functions).
 
 ## Phase 2 — LLM fundamentals
 

@@ -1,27 +1,23 @@
 # Progress
 
 **Current phase:** 1 — Engineering foundations (week 1 of 24)
-**Current lesson:** 1.2 Functions in depth
+**Current lesson:** 1.3 Data model and data structures (unlocked, not started)
 **Started:** 2026-12-12
 
 ## Waiting on you
 
-- [x] Lesson 1.2 exercise submitted (2026-12-26): 6/9 checks
-- [x] 1.2 fixes: `"/n"` in `build_request` and `run_calls` when the budget never runs out, both fixed (7/9)
-- [x] 1.2 fix: `call_tool` no longer crashes on an unknown name (`in` check), so the stretch check passes (8/9)
-- [x] 1.2 fix: the unknown-tool error message includes the tool name (9/9, 2026-12-26; f-string syntax needed step-by-step help)
-- [ ] Optional clean-up: delete the 4 leftover `raise NotImplementedError` lines (lines 50, 71, 92, 117)
-- [ ] 1.2 review questions: Q1 (A2, which error and why) and the interview question (closures and late binding)
-- [ ] Revision (from 1.1): predict `grid = [[0] * 3 for _ in range(3)]; grid[1][2] = 5; print(grid)`
-
-Say "review 1.2" when done.
+- [ ] Start Lesson 1.3 (data model and data structures): say "start 1.3"
+- [ ] Optional clean-up in 1.2: delete the 4 leftover `raise NotImplementedError` lines in `toolbox.py`
 
 ## Revision queue
 
 Open items carried forward when the user chose to move on from 1.1 (2026-12-15).
 Ask one at the start of each session. 1.1 becomes **complete** once these are answered.
 
-- [ ] Predict without running: `grid = [[0] * 3 for _ in range(3)]; grid[1][2] = 5; print(grid)` (A3 follow-up)
+- [ ] Shared vs separate objects (A3 follow-up). Asked on 2026-12-26 and answered "don't know"; re-explained side by side.
+  Next ask: how many row lists do `[[0] * 3] * 3` and `[[0] * 3 for _ in range(3)]` each create?
+- [ ] 1.2 scope keywords: which keyword lets a function change a module-level name, and which an enclosing function's?
+  (Answered `nonlocal` for a global name on 2026-12-26.)
 - [ ] 1.1 Q1: would a shallow copy, `list(snapshot)`, in `restore` be enough? Which check fails, and why?
 - [ ] 1.1 Q2: the total cost of deep-copying every checkpoint; the one-line `edit_last_message` change that makes shallow copies safe
 - [ ] 1.1 Q3: what `add_message.__defaults__` shows for the buggy version, and what that means
@@ -58,8 +54,8 @@ Status values: not started · taught, exercise assigned · in review · **comple
 |---|---|---|---|
 | 0 | Diagnostic | **Complete** | 2 of 10 knowledge questions solid (comprehensions, 401/403); SQL and REST partly right; 7 unknown |
 | 1.1 | Names, objects, references, mutability | Moved on at user's request; open items in revision queue | Fixes 3/3; Part A 4/5 |
-| 1.2 | Functions in depth | In review (questions open) | 9/9 checks after fixes; Part A 3½/4; C1 strong, C2 half |
-| 1.3 | Data model and data structures | Not started | — |
+| 1.2 | Functions in depth | **Complete** (2026-12-26) | 9/9 checks after fixes; closures and late binding understood; `global` vs `nonlocal` mixed up |
+| 1.3 | Data model and data structures | Unlocked | — |
 | 1.4 | Exceptions and error handling | Not started | — |
 | 1.5 | Classes, dataclasses, composition | Not started | — |
 | 1.6 | SOLID principles | Not started | — |
@@ -100,6 +96,13 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | 10 | HTTP | 401 vs 403 correct. GET/POST described as database operations rather than HTTP semantics (safe/idempotent vs creating). REST partly right |
 | 11 | Self-rating | venv/pip 0, Git 1, Linux 0, asyncio 0, Docker 1, pytest 0, web frameworks 0, Postgres/MySQL 2, Redis 1, JWT/OAuth 2 |
 
+### 1.2 Functions in depth — review round 2 (2026-12-26): complete
+- **Part B:** 9/9 after three rounds of fixes. The f-string error message needed step-by-step help.
+- **Q1 (A2):** right that `count` is global and needs a declaration, but named `nonlocal` (a `SyntaxError` here) instead of `global`;
+  didn't name `UnboundLocalError` or the "assignment makes it local" rule.
+- **Interview (late binding):** correct: all three lambdas share one `i`, which is 2 after the loop. Fix (`lambda i=i: i`) not given; taught.
+- **Revision from 1.1 (grid comprehension):** "don't know". Shared vs separate objects isn't solid yet; re-explained and kept in the revision queue.
+
 ### 1.2 Functions in depth — review round 1 (2026-12-26)
 - **Part B:** 6/9.
   - `build_request`: joins rules with `"/n"` instead of `"\n"`. Passes the one-rule check by luck, since a single item needs no separator.
@@ -136,6 +139,10 @@ Status values: not started · taught, exercise assigned · in review · **comple
   (`run_calls` with budget to spare). Trace every way out of a function, not only the tested ones.
 - **Anticipating failures** (from 1.2): only the expected error (`TypeError`) was handled; the missing-key case crashed.
   Lesson 1.4 (exceptions) builds on this.
+- **Shared vs separate objects** (1.1, still shaky on 2026-12-26): couldn't predict the comprehension grid.
+  Keep asking small "how many objects exist?" questions.
+- **Scope keywords** (from 1.2): `global` for module-level names, `nonlocal` for an enclosing function's names.
+- **Python syntax details** (from 1.2): f-strings and escape characters (`"\n"`) needed explicit help. Show exact syntax when introducing them.
 
 ## Session log
 
@@ -147,3 +154,4 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | 2026-12-15 | Part A run by Claude on request (4/5). A3 explained on request; user short on time. Q1–Q3 and interview question still open. |
 | 2026-12-15 | User chose to move on; 1.1 open items moved to the revision queue. Lesson 1.2 taught, exercise assigned. |
 | 2026-12-26 | 1.2 review round 1: 6/9 checks, three bugs to fix, two questions open. |
+| 2026-12-26 | 1.2 fixes reached 9/9; questions answered. **1.2 complete**, notes written. 1.3 unlocked. Grid revision still not understood. |

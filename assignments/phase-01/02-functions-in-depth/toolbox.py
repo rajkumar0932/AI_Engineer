@@ -38,7 +38,7 @@ def build_request(prompt, *system_rules, model="small-model", **options):
     response={}
     response["model"]=model
     if system_rules:
-        response["system"]="/n".join(system_rules)
+        response["system"]="\n".join(system_rules)
     messages=[{}]
     messages[0]["role"]="user"
     messages[0]["content"]=prompt
@@ -100,7 +100,8 @@ def run_calls(registry, calls, budget):
         if budget():
             lists.append(call_tool(registry,calls[i]["name"],calls[i]["arguments"]))
         else :
-            return lists
+            break
+    return lists
 
     
     

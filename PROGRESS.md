@@ -6,8 +6,12 @@
 
 ## Waiting on you
 
-- [ ] Lesson 1.2 exercise → [assignments/phase-01/02-functions-in-depth/](assignments/phase-01/02-functions-in-depth/README.md).
-  Say "review 1.2" when done.
+- [x] Lesson 1.2 exercise submitted (2026-12-26): 6/9 checks
+- [ ] 1.2 fixes: `"/n"` in `build_request`; unknown tool name in `call_tool`; `run_calls` when the budget never runs out
+- [ ] 1.2 review questions: Q1 (A2, which error and why) and the interview question (closures and late binding)
+- [ ] Revision (from 1.1): predict `grid = [[0] * 3 for _ in range(3)]; grid[1][2] = 5; print(grid)`
+
+Say "review 1.2" when done.
 
 ## Revision queue
 
@@ -51,7 +55,7 @@ Status values: not started · taught, exercise assigned · in review · **comple
 |---|---|---|---|
 | 0 | Diagnostic | **Complete** | 2 of 10 knowledge questions solid (comprehensions, 401/403); SQL and REST partly right; 7 unknown |
 | 1.1 | Names, objects, references, mutability | Moved on at user's request; open items in revision queue | Fixes 3/3; Part A 4/5 |
-| 1.2 | Functions in depth | Taught, exercise assigned | — |
+| 1.2 | Functions in depth | In review | 6/9 checks; Part A 3½/4; C1 strong, C2 half |
 | 1.3 | Data model and data structures | Not started | — |
 | 1.4 | Exceptions and error handling | Not started | — |
 | 1.5 | Classes, dataclasses, composition | Not started | — |
@@ -93,6 +97,20 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | 10 | HTTP | 401 vs 403 correct. GET/POST described as database operations rather than HTTP semantics (safe/idempotent vs creating). REST partly right |
 | 11 | Self-rating | venv/pip 0, Git 1, Linux 0, asyncio 0, Docker 1, pytest 0, web frameworks 0, Postgres/MySQL 2, Redis 1, JWT/OAuth 2 |
 
+### 1.2 Functions in depth — review round 1 (2026-12-26)
+- **Part B:** 6/9.
+  - `build_request`: joins rules with `"/n"` instead of `"\n"`. Passes the one-rule check by luck, since a single item needs no separator.
+  - `call_tool`: an unknown tool raises `KeyError`, because only `TypeError` is caught. This also fails the stretch check, whose call list includes an unknown tool.
+  - `run_calls`: correct when the budget runs out, but when every call fits, it falls through to the leftover
+    `raise NotImplementedError`. The checks don't cover that path.
+  - `make_budget`: correct, including independence between budgets.
+  - Style: leftover `raise` lines after `return`, PEP 8 spacing, `i, j` / `lists` names,
+    `range(len(...))` instead of iterating directly, building `messages` step by step instead of as a literal.
+- **Part A:** A2, A3 (late binding) and A4 correct. In A1, line 2 is essentially right (it prints as `(2,)` with an int `4`);
+  line 1 missed that empty `*args` and `**kwargs` still print, as `()` and `{}`.
+- **Part C:** C1 is excellent: it spotted that a mislabelled tool bug sends the LLM into futile retries.
+  C2 explains the mechanism correctly but not why keyword-only is *good*.
+
 ### 1.1 Names, objects, mutability — review round 1 (2026-12-12)
 - **Part B code:** all 3 bugs fixed with minimal changes (`None` default, `deepcopy` in `checkpoint` and `restore`). 3/3 checks pass.
   Nits: PEP 8 spacing (`history= []`), the `None` check sits outside the new-user branch, and the docstring has a stray whitespace line.
@@ -111,6 +129,10 @@ Status values: not started · taught, exercise assigned · in review · **comple
 - **SQL join correctness** (from diagnostic): joining on the wrong key gives silently wrong results.
   Always check which column is the foreign key.
 - **HTTP semantics vs storage** (from diagnostic): GET/POST describe what a request means, not what the database does.
+- **Paths the checks don't cover** (from 1.2): leftover stub lines, and cases no check exercises
+  (`run_calls` with budget to spare). Trace every way out of a function, not only the tested ones.
+- **Anticipating failures** (from 1.2): only the expected error (`TypeError`) was handled; the missing-key case crashed.
+  Lesson 1.4 (exceptions) builds on this.
 
 ## Session log
 
@@ -121,3 +143,4 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | 2026-12-14 | Diagnostic reviewed. Phase 1 paced at 4–5 weeks. 1.1 still waiting on Part A run and review questions. |
 | 2026-12-15 | Part A run by Claude on request (4/5). A3 explained on request; user short on time. Q1–Q3 and interview question still open. |
 | 2026-12-15 | User chose to move on; 1.1 open items moved to the revision queue. Lesson 1.2 taught, exercise assigned. |
+| 2026-12-26 | 1.2 review round 1: 6/9 checks, three bugs to fix, two questions open. |

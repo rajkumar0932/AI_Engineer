@@ -35,6 +35,18 @@ def build_request(prompt, *system_rules, model="small-model", **options):
     - Join the system rules with a newline. If there are none, leave the "system" key out entirely.
     - Every extra keyword argument (temperature, max_tokens, ...) becomes its own key in the dict.
     """
+    response={}
+    response["model"]=model
+    if system_rules:
+        response["system"]="/n".join(system_rules)
+    messages=[{}]
+    messages[0]["role"]="user"
+    messages[0]["content"]=prompt
+    response["messages"]=messages
+    for i ,j in options.items():
+        response[i]=j
+
+    return response
     raise NotImplementedError("TODO")
 
 
@@ -47,6 +59,12 @@ def call_tool(registry, name, arguments):
       - no tool has that name (put the name in the message), or
       - the arguments don't fit the function (missing, extra or misnamed).
     """
+    result=""
+    try:
+        result=registry[name](**arguments)
+    except TypeError as e:
+         return {"ok": False, "error": str(e)}
+    return  {"ok": True, "result": result}
     raise NotImplementedError("TODO")
 
 
@@ -57,6 +75,17 @@ def make_budget(max_calls):
     until max_calls units are used; after that it returns False.
     Two budgets from separate make_budget calls must not affect each other.
     """
+    count = 0
+    def check_limit():
+        nonlocal count
+        if(count<max_calls):
+            count=count+1
+            return True
+        else:
+            return False
+    return check_limit
+    
+
     raise NotImplementedError("TODO")
 
 
@@ -66,4 +95,20 @@ def run_calls(registry, calls, budget):
     `calls` is a list of {"name": ..., "arguments": {...}} dicts; `budget` is a function from make_budget.
     Before each call, ask budget(). If it says no, stop. Return the list of call_tool results so far.
     """
+    lists=[]
+    for i in range (len(calls)):
+        if budget():
+            lists.append(call_tool(registry,calls[i]["name"],calls[i]["arguments"]))
+        else :
+            return lists
+
+    
+    
+
+
+    
+    
+
+    
     raise NotImplementedError("TODO")
+

@@ -1,12 +1,13 @@
 # Progress
 
 **Current phase:** 1 — Engineering foundations (week 1 of 24)
-**Current lesson:** 1.3 Data model and data structures (unlocked, not started)
+**Current lesson:** 1.3 Data model and data structures
 **Started:** 2026-12-12
 
 ## Waiting on you
 
-- [ ] Start Lesson 1.3 (data model and data structures): say "start 1.3"
+- [ ] Lesson 1.3 exercise → [assignments/phase-01/03-data-structures/](assignments/phase-01/03-data-structures/README.md).
+  Say "review 1.3" when done.
 - [ ] Optional clean-up in 1.2: delete the 4 leftover `raise NotImplementedError` lines in `toolbox.py`
 
 ## Revision queue
@@ -55,7 +56,7 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | 0 | Diagnostic | **Complete** | 2 of 10 knowledge questions solid (comprehensions, 401/403); SQL and REST partly right; 7 unknown |
 | 1.1 | Names, objects, references, mutability | **Complete** (2026-12-26) | Fixes 3/3; Part A 4/5; shared vs separate objects shown via grid check |
 | 1.2 | Functions in depth | **Complete** (2026-12-26) | 9/9 checks after fixes; closures and late binding understood; `global` vs `nonlocal` mixed up |
-| 1.3 | Data model and data structures | Unlocked | — |
+| 1.3 | Data model and data structures | Taught, exercise assigned | — |
 | 1.4 | Exceptions and error handling | Not started | — |
 | 1.5 | Classes, dataclasses, composition | Not started | — |
 | 1.6 | SOLID principles | Not started | — |
@@ -157,3 +158,4 @@ Status values: not started · taught, exercise assigned · in review · **comple
 | 2026-12-26 | 1.2 review round 1: 6/9 checks, three bugs to fix, two questions open. |
 | 2026-12-26 | 1.2 fixes reached 9/9; questions answered. **1.2 complete**, notes written. 1.3 unlocked. Grid revision still not understood. |
 | 2026-12-26 | Grid re-taught step by step; both checks correct. **1.1 complete**, notes written. |
+| 2026-12-26 | Lesson 1.3 taught (Big-O, hashing, data model); exercise assigned. Custom dunder methods moved to 1.5. |

@@ -40,6 +40,9 @@ A lesson counts as complete only when the exercise is reviewed and you can expla
 **Prerequisites:** Python syntax and basic programming.
 **Outcome:** a production-style Python backend with a database, authentication, tests and Docker.
 
+**Change (2026-12-26):** writing your own dunder methods moved from 1.3 to 1.5, because it needs classes,
+which the diagnostic showed are new. 1.3 still covers which dunder method each built-in operation calls.
+
 **Note on order.** Topics follow the sequence you chose. Tools you need before their own lesson
 (a virtual environment, a git commit, a simple check script) are introduced just-in-time in a few minutes,
 then taught properly in their own lesson.
@@ -50,10 +53,10 @@ then taught properly in their own lesson.
 | | **Advanced Python** | |
 | 1.1 | Names, objects, references, mutability | Explain aliasing, mutable defaults, shallow vs deep copy; avoid shared-state bugs |
 | 1.2 | Functions in depth | Use first-class functions, scope (LEGB), closures, `*args`/`**kwargs` |
-| 1.3 | Data model and data structures | Use dunder methods; know the Big-O of list/dict/set operations; explain hashing |
+| 1.3 | Data model and data structures | Know the Big-O of list/dict/set operations; explain hashing and hashability; know which dunder method each built-in operation calls |
 | 1.4 | Exceptions and error handling | Design exception hierarchies; choose raise vs return; use `finally` and exception chaining |
 | | **OOP and SOLID** | |
-| 1.5 | Classes, dataclasses, composition | Choose dict vs dataclass vs class; prefer composition; use ABCs and Protocols |
+| 1.5 | Classes, dataclasses, composition | Choose dict vs dataclass vs class; write dunder methods (`__repr__`, `__eq__`, `__hash__`, `__len__`); prefer composition; use ABCs and Protocols |
 | 1.6 | SOLID principles | Apply each principle in Python and spot violations in real code |
 | | **Decorators and generators** | |
 | 1.7 | Decorators | Write decorators with and without arguments, use `functools.wraps`; build retry and timing decorators |

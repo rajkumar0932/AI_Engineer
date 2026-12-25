@@ -60,7 +60,7 @@ def call_tool(registry, name, arguments):
       - the arguments don't fit the function (missing, extra or misnamed).
     """
     if name  not in registry:
-        return {"ok":False , "error": "key error"}
+        return {"ok":False , "error": f"unknown tool: {name}"}
 
     result=""
     try:

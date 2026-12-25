@@ -9,7 +9,8 @@
 - [x] Lesson 1.2 exercise submitted (2026-12-26): 6/9 checks
 - [x] 1.2 fixes: `"/n"` in `build_request` and `run_calls` when the budget never runs out, both fixed (7/9)
 - [x] 1.2 fix: `call_tool` no longer crashes on an unknown name (`in` check), so the stretch check passes (8/9)
-- [ ] 1.2 fix: the unknown-tool error message must include the tool name (`"key error"` → `f"unknown tool: {name}"`); delete the 4 leftover `raise` lines
+- [x] 1.2 fix: the unknown-tool error message includes the tool name (9/9, 2026-12-26; f-string syntax needed step-by-step help)
+- [ ] Optional clean-up: delete the 4 leftover `raise NotImplementedError` lines (lines 50, 71, 92, 117)
 - [ ] 1.2 review questions: Q1 (A2, which error and why) and the interview question (closures and late binding)
 - [ ] Revision (from 1.1): predict `grid = [[0] * 3 for _ in range(3)]; grid[1][2] = 5; print(grid)`
 
@@ -57,7 +58,7 @@ Status values: not started · taught, exercise assigned · in review · **comple
 |---|---|---|---|
 | 0 | Diagnostic | **Complete** | 2 of 10 knowledge questions solid (comprehensions, 401/403); SQL and REST partly right; 7 unknown |
 | 1.1 | Names, objects, references, mutability | Moved on at user's request; open items in revision queue | Fixes 3/3; Part A 4/5 |
-| 1.2 | Functions in depth | In review | 6/9 checks; Part A 3½/4; C1 strong, C2 half |
+| 1.2 | Functions in depth | In review (questions open) | 9/9 checks after fixes; Part A 3½/4; C1 strong, C2 half |
 | 1.3 | Data model and data structures | Not started | — |
 | 1.4 | Exceptions and error handling | Not started | — |
 | 1.5 | Classes, dataclasses, composition | Not started | — |
